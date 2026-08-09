@@ -74,7 +74,7 @@ public class App extends Application {
             if (correo.isEmpty() || password.isEmpty()) {
                 lblMensaje.setText("⚠️ Error: Por favor complete todos los campos requeridos.");
                 lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
-            } else if (!validarCorreoGmail(correo)) {
+            } else if (!validarCorreo(correo)) {
                 
                 lblMensaje.setText("⚠️ Error: Ingrese un correo válido que termine en @gmail.com");
                 lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
@@ -105,10 +105,15 @@ public class App extends Application {
         Label lblTitulo = new Label("Registro de Nuevo Paciente");
         lblTitulo.setStyle("-fx-font-size: 20pt; -fx-font-weight: bold;");
 
-        Label lblNombre = new Label("Nombre Completo:");
+        Label lblNombre = new Label("Nombre(s):");
         TextField txtNombre = new TextField();
-        txtNombre.setPromptText("Ej. Maria Lopez");
+        txtNombre.setPromptText("Ej. Maria");
         txtNombre.setMaxWidth(350);
+        
+        Label lblApellido = new Label("Apellidos:");
+        TextField txtApellido = new TextField();
+        txtApellido.setPromptText("Ej. López Pérez");
+        txtApellido.setMaxWidth(350);
 
         Label lblCorreo = new Label("Correo electrónico:");
         TextField txtCorreo = new TextField();
@@ -135,21 +140,24 @@ public class App extends Application {
         });
 
         btnRegistrar.setOnAction(e -> {
-            String nombre = txtNombre.getText().trim();
-            String correo = txtCorreo.getText().trim();
-            String password = txtPassword.getText().trim();
+    String nombre = txtNombre.getText().trim();
+    String apellido = txtApellido.getText().trim(); // Cambio a minúscula por convención
+    String correo = txtCorreo.getText().trim();
+    String password = txtPassword.getText().trim();
 
-            if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()) {
-                lblMensaje.setText("⚠️ Error: Todos los campos son obligatorios.");
-                lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
-            } else if (!validarCorreoGmail(correo)) {
-                lblMensaje.setText("⚠️ Error: El correo debe ser válido y terminar en @gmail.com");
-                lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
-            } else {
-                lblMensaje.setText("✓ Registro exitoso. Ya puedes iniciar sesión.");
-                lblMensaje.setStyle("-fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-font-size: 14pt;");
-            }
-        });
+    // 1. Se agrega 'apellido.isEmpty()' a la validación de campos obligatorios
+    if (nombre.isEmpty() || apellido.isEmpty() || correo.isEmpty() || password.isEmpty()) {
+        lblMensaje.setText("⚠️ Error: Todos los campos son obligatorios.");
+        lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
+    } else if (!validarCorreo(correo)) {
+        // 2. Mensaje actualizado para reflejar los diferentes dominios soportados
+        lblMensaje.setText("⚠️ Error: Ingrese un correo con un dominio válido (Gmail, Outlook, UPV, etc.)");
+        lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
+    } else {
+        lblMensaje.setText("✓ Registro exitoso. Ya puedes iniciar sesión.");
+        lblMensaje.setStyle("-fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-font-size: 14pt;");
+    }
+});
 
         VBox layout = new VBox(10);
         layout.setAlignment(Pos.CENTER);
@@ -157,6 +165,7 @@ public class App extends Application {
         layout.getChildren().addAll(
                 lblTitulo,
                 lblNombre, txtNombre,
+                lblApellido, txtApellido,
                 lblCorreo, txtCorreo,
                 lblPassword, txtPassword,
                 btnRegistrar,
@@ -167,10 +176,11 @@ public class App extends Application {
         return new Scene(layout, 600, 600);
     }
 
-    private boolean validarCorreoGmail(String correo) {
-        String regex = "^[A-Za-z0-9._%+-]+@gmail\\.com$";
-        return correo.matches(regex);
-    }
+    private boolean validarCorreo(String correo) {
+    // Acepta gmail, outlook, hotmail, yahoo, upv y dominios institucionales/educativos
+    String regex = "^[A-Za-z0-9._%+-]+@(gmail\\.com|outlook\\.com|hotmail\\.com|yahoo\\.com|upv\\.edu\\.mx|.*\\.edu\\.mx)$";
+    return correo != null && correo.matches(regex);
+}
 
     private void aplicarEstilo(Scene scene) {
         try {
