@@ -1,0 +1,619 @@
+/* =========================================================================
+   MediCita - hoja de estilos unica
+   Paleta y tipografia se declaran una sola vez en .root y el resto de las
+   reglas las reutiliza, para poder recolorear la app desde un solo lugar.
+   ========================================================================= */
+
+.root {
+    -color-rosa-oscuro: #b0104f;
+    -color-rosa: #c21a5c;
+    -color-rosa-claro: #e0246e;
+    -color-rosa-fondo: #fdeff5;
+    -color-texto: #1a1a1a;
+    -color-texto-suave: #6b6b6b;
+    -color-texto-tenue: #8a8a8a;
+    -color-borde: #cfcfcf;
+    -color-borde-suave: #e0e0e0;
+    -color-fondo-suave: #f7f7f7;
+    -color-azul-fondo: #f1f8fe;
+    -color-azul-borde: #a8c9e8;
+    -color-exito: #17a34a;
+    -color-alerta: #e0a800;
+    -color-peligro: #e02424;
+
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-focus-color: -color-rosa-claro;
+    -fx-faint-focus-color: transparent;
+}
+
+.pantalla {
+    -fx-background-color: white;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* ---------- Encabezado --------------------------------------------------- */
+
+.encabezado {
+    -fx-background-color: linear-gradient(to bottom, -color-rosa-oscuro, -color-rosa-claro);
+}
+
+.flecha-atras {
+    -fx-font-size: 22px;
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+    -fx-background-radius: 50;
+    -fx-padding: 2 10 2 10;
+    -fx-cursor: hand;
+}
+
+.flecha-atras:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+}
+
+.logo-caduceo {
+    -fx-font-size: 40px;
+    -fx-text-fill: white;
+}
+
+.titulo-encabezado {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.lema {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.saludo {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Buscador ----------------------------------------------------- */
+
+.buscador {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-min-height: 38px;
+}
+
+.icono-buscar {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7a7a7a;
+}
+
+.campo-buscador {
+    -fx-background-color: transparent;
+    -fx-prompt-text-fill: #9aa0a6;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+}
+
+/* ---------- Listas y contenedores ---------------------------------------- */
+
+.lista {
+    -fx-background-color: white;
+    -fx-background: white;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.lista .viewport {
+    -fx-background-color: white;
+}
+
+.lista .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+.lista .scroll-bar:vertical .thumb {
+    -fx-background-color: #d9d9d9;
+    -fx-background-radius: 8;
+}
+
+.lista .scroll-bar:vertical .increment-button,
+.lista .scroll-bar:vertical .decrement-button,
+.lista .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-height: 0;
+}
+
+/* ---------- Tarjetas ----------------------------------------------------- */
+
+.tarjeta-cita {
+    -fx-background-color: -color-azul-fondo;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-azul-borde;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.tarjeta-cita:hover {
+    -fx-border-color: -color-rosa-claro;
+    -fx-effect: dropshadow(gaussian, rgba(176, 16, 79, 0.18), 10, 0, 0, 2);
+}
+
+.tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #333333;
+    -fx-border-radius: 10;
+}
+
+.tarjeta-calendario {
+    -fx-background-color: -color-fondo-suave;
+    -fx-background-radius: 10;
+}
+
+.tarjeta-doctor {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-borde-suave;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+}
+
+.tarjeta-doctor:hover {
+    -fx-background-color: -color-rosa-fondo;
+    -fx-border-color: -color-rosa-claro;
+}
+
+.tarjeta-destacada {
+    -fx-background-color: -color-rosa-fondo;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-rosa-claro;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+
+.tarjeta-destacada:hover {
+    -fx-effect: dropshadow(gaussian, rgba(176, 16, 79, 0.2), 12, 0, 0, 3);
+}
+
+.tarjeta-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -color-borde-suave;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 14;
+}
+
+.tarjeta-menu:hover {
+    -fx-background-color: -color-rosa-fondo;
+    -fx-border-color: -color-rosa-claro;
+}
+
+/* ---------- Textos ------------------------------------------------------- */
+
+.avatar {
+    -fx-background-color: -color-rosa-claro;
+    -fx-background-radius: 50;
+    -fx-min-width: 46px;
+    -fx-min-height: 46px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.nombre-doctor {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.especialidad {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto-tenue;
+}
+
+.dato {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.valor {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.icono-fila {
+    -fx-font-size: 14px;
+}
+
+.folio {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-texto-tenue;
+}
+
+.vacio {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto-suave;
+    -fx-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* ---------- Estados de la cita ------------------------------------------- */
+
+.etiqueta-estado {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.estado-confirmada {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-exito;
+}
+
+.estado-pendiente {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-alerta;
+}
+
+.estado-cancelada {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-peligro;
+}
+
+.estado-atendida {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto-suave;
+}
+
+/* ---------- Titulos de seccion ------------------------------------------- */
+
+.subtitulo-rosa {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-rosa-oscuro;
+}
+
+.titulo-seccion {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+    -fx-alignment: center;
+}
+
+.subtitulo-seccion {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto-suave;
+    -fx-alignment: center;
+}
+
+/* ---------- Calendario --------------------------------------------------- */
+
+.mes {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.flecha-mes {
+    -fx-font-size: 18px;
+    -fx-text-fill: -color-texto;
+    -fx-background-color: transparent;
+    -fx-background-radius: 50;
+    -fx-min-width: 30px;
+    -fx-min-height: 30px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.flecha-mes:hover {
+    -fx-background-color: #e6e6e6;
+}
+
+.flecha-mes:disabled {
+    -fx-opacity: 0.3;
+    -fx-cursor: default;
+}
+
+.dia-semana {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-texto-tenue;
+}
+
+.dia {
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-texto;
+    -fx-min-width: 32px;
+    -fx-min-height: 32px;
+    -fx-alignment: center;
+    -fx-background-color: transparent;
+    -fx-background-radius: 50;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.dia:hover {
+    -fx-background-color: #e6e6e6;
+}
+
+.dia-hoy {
+    -fx-text-fill: #1668dc;
+    -fx-background-color: #d6e8fb;
+    -fx-font-weight: bold;
+}
+
+.dia-elegido {
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: -color-rosa;
+}
+
+.dia-elegido:hover {
+    -fx-background-color: -color-rosa-oscuro;
+}
+
+.dia-deshabilitado {
+    -fx-text-fill: #c9c9c9;
+    -fx-cursor: default;
+}
+
+.dia-deshabilitado:hover {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Chips de hora ------------------------------------------------ */
+
+.chip-hora {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+    -fx-background-color: #e6e6e6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 10 5 10;
+    -fx-cursor: hand;
+}
+
+.chip-hora:hover {
+    -fx-background-color: #d5d5d5;
+}
+
+.chip-hora-elegida {
+    -fx-text-fill: white;
+    -fx-background-color: -color-rosa;
+    -fx-font-weight: bold;
+}
+
+.chip-hora-elegida:hover {
+    -fx-background-color: -color-rosa-oscuro;
+}
+
+/* ---------- Filtros de Mis citas ----------------------------------------- */
+
+.chip-filtro {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto-suave;
+    -fx-background-color: #f0f0f0;
+    -fx-background-radius: 14;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.chip-filtro:hover {
+    -fx-background-color: #e2e2e2;
+}
+
+.chip-filtro-activo {
+    -fx-text-fill: white;
+    -fx-background-color: -color-rosa;
+}
+
+.chip-filtro-activo:hover {
+    -fx-background-color: -color-rosa-oscuro;
+}
+
+/* ---------- Formularios -------------------------------------------------- */
+
+.etiqueta-campo {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.campo {
+    -fx-background-color: #fafafa;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 8;
+    -fx-prompt-text-fill: #9aa0a6;
+    -fx-min-height: 40px;
+    -fx-font-size: 13px;
+    -fx-padding: 0 12 0 12;
+}
+
+.campo:focused {
+    -fx-background-color: white;
+    -fx-border-color: -color-rosa-claro;
+}
+
+.campo-area {
+    -fx-padding: 8 12 8 12;
+    -fx-min-height: 76px;
+}
+
+.campo-area .content {
+    -fx-background-color: transparent;
+}
+
+.mensaje-error {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-peligro;
+    -fx-wrap-text: true;
+}
+
+.mensaje-exito {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-exito;
+    -fx-wrap-text: true;
+}
+
+/* ---------- Botones ------------------------------------------------------ */
+
+.boton-rosa {
+    -fx-background-color: -color-rosa;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.boton-rosa:hover {
+    -fx-background-color: -color-rosa-oscuro;
+}
+
+.boton-rosa:pressed {
+    -fx-background-color: #8f0d40;
+}
+
+.boton-rosa:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.boton-claro {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-rosa;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-rosa;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.boton-claro:hover {
+    -fx-background-color: -color-rosa-fondo;
+}
+
+.boton-claro:disabled {
+    -fx-opacity: 0.45;
+    -fx-cursor: default;
+}
+
+.boton-peligro {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-peligro;
+    -fx-border-radius: 8;
+    -fx-text-fill: -color-peligro;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-height: 42px;
+    -fx-cursor: hand;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #fdecec;
+}
+
+.enlace {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.enlace:hover {
+    -fx-text-fill: -color-rosa;
+    -fx-underline: true;
+}
+
+.enlace:visited {
+    -fx-text-fill: -color-texto;
+}
+
+/* ---------- Barra inferior ----------------------------------------------- */
+
+.barra-inferior {
+    -fx-background-color: white;
+    -fx-border-color: -color-borde-suave transparent transparent transparent;
+}
+
+.item-menu {
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 4 0 4 0;
+}
+
+.item-menu:hover {
+    -fx-background-color: -color-rosa-fondo;
+}
+
+.icono-menu {
+    -fx-font-size: 22px;
+}
+
+.texto-menu {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-texto;
+}
+
+.item-menu-activo .texto-menu {
+    -fx-text-fill: -color-rosa;
+}
+
+.item-menu-activo {
+    -fx-background-color: -color-rosa-fondo;
+}
+
+/* ---------- Varios ------------------------------------------------------- */
+
+.separator *.line {
+    -fx-border-color: #d9d9d9 transparent transparent transparent;
+}
+
+.dialogo {
+    -fx-background-color: white;
+}
+
+.dialogo .header-panel {
+    -fx-background-color: -color-rosa-fondo;
+}
+
+.dialogo .header-panel .label {
+    -fx-text-fill: -color-rosa-oscuro;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.dialogo .content.label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+}
+
+.dialogo .button {
+    -fx-background-color: -color-rosa;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 7 18 7 18;
+}
+
+.dialogo .button:hover {
+    -fx-background-color: -color-rosa-oscuro;
+}
