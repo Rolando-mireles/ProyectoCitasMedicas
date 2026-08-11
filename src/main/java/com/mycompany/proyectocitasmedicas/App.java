@@ -8,7 +8,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;  
+import javafx.scene.layout.HBox;      
+import javafx.scene.layout.Priority;   
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -17,6 +23,9 @@ public class App extends Application {
     private Stage primaryStage;
     private Scene loginScene;
     private Scene registroScene;
+    private Scene dashboardScene;
+    private String nombreUsuarioLogueado = "Paciente"; 
+    private Label lblBienvenida;
 
     @Override
     public void start(Stage stage) {
@@ -25,10 +34,12 @@ public class App extends Application {
         
         this.loginScene = crearPantallaLogin();
         this.registroScene = crearPantallaRegistro();
+        this.dashboardScene = crearPantallaDashboard();
 
         
         aplicarEstilo(loginScene);
         aplicarEstilo(registroScene);
+        aplicarEstilo(dashboardScene);
 
         stage.setTitle("Sistema de Citas Médicas");
         stage.setScene(loginScene);
@@ -60,7 +71,7 @@ public class App extends Application {
         Hyperlink linkRegistro = new Hyperlink("Regístrate aquí");
         linkRegistro.setStyle("-fx-font-size: 14pt; -fx-text-fill: #003366; -fx-font-weight: bold;");
 
-        // "Regístrate aquí"
+        
         linkRegistro.setOnAction(e -> {
             lblMensaje.setText("");
             primaryStage.setScene(registroScene);
@@ -81,6 +92,7 @@ public class App extends Application {
             } else {
                 lblMensaje.setText("✓ Inicio de sesión exitoso");
                 lblMensaje.setStyle("-fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-font-size: 14pt;");
+                primaryStage.setScene(dashboardScene);
             }
         });
 
@@ -95,8 +107,11 @@ public class App extends Application {
                 lblMensaje,
                 lblSinCuenta, linkRegistro
         );
+        ScrollPane scrollPane = new ScrollPane(layout);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
 
-        return new Scene(layout, 600, 550);
+        return new Scene(layout, 700, 600);
     }
 
     //REGISTRO
@@ -130,7 +145,7 @@ public class App extends Application {
 
         Label lblMensaje = new Label("");
 
-        // Enlace para volver a la primera
+        
         Hyperlink linkVolver = new Hyperlink("← Volver al Inicio de Sesión");
         linkVolver.setStyle("-fx-font-size: 14pt; -fx-text-fill: #003366;");
 
@@ -141,19 +156,21 @@ public class App extends Application {
 
         btnRegistrar.setOnAction(e -> {
     String nombre = txtNombre.getText().trim();
-    String apellido = txtApellido.getText().trim(); // Cambio a minúscula por convención
+    String apellido = txtApellido.getText().trim(); 
     String correo = txtCorreo.getText().trim();
     String password = txtPassword.getText().trim();
 
-    // 1. Se agrega 'apellido.isEmpty()' a la validación de campos obligatorios
+    
     if (nombre.isEmpty() || apellido.isEmpty() || correo.isEmpty() || password.isEmpty()) {
         lblMensaje.setText("⚠️ Error: Todos los campos son obligatorios.");
         lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
     } else if (!validarCorreo(correo)) {
-        // 2. Mensaje actualizado para reflejar los diferentes dominios soportados
+        
         lblMensaje.setText("⚠️ Error: Ingrese un correo con un dominio válido (Gmail, Outlook, UPV, etc.)");
         lblMensaje.setStyle("-fx-text-fill: #D32F2F; -fx-font-weight: bold; -fx-font-size: 14pt;");
     } else {
+        nombreUsuarioLogueado = nombre + " " + apellido;
+        lblBienvenida.setText("Bienvenido, " + nombreUsuarioLogueado);
         lblMensaje.setText("✓ Registro exitoso. Ya puedes iniciar sesión.");
         lblMensaje.setStyle("-fx-text-fill: #2E7D32; -fx-font-weight: bold; -fx-font-size: 14pt;");
     }
@@ -172,12 +189,98 @@ public class App extends Application {
                 lblMensaje,
                 linkVolver
         );
+        ScrollPane scrollPane = new ScrollPane(layout);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
 
-        return new Scene(layout, 600, 600);
+        return new Scene(layout, 700, 650);
+    }
+    
+    // PANTALLA DASHBOARD
+    private Scene crearPantallaDashboard() {
+        // Cabecera
+        lblBienvenida = new Label("Bienvenido, "+ nombreUsuarioLogueado);
+        lblBienvenida.setStyle("-fx-font-size: 18pt; -fx-font-weight: bold; -fx-text-fill: #003366;");
+
+        Button btnCerrarSesion = new Button("Cerrar Sesión");
+        btnCerrarSesion.setStyle("-fx-background-color: #D32F2F; -fx-text-fill: white; -fx-font-size: 12pt; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-padding: 8 15;");
+        btnCerrarSesion.setOnAction(e -> primaryStage.setScene(loginScene));
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox header = new HBox(10, lblBienvenida, spacer, btnCerrarSesion);
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.setPadding(new Insets(15, 25, 15, 25));
+        header.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #E0E0E0; -fx-border-width: 0 0 2 0;");
+
+        // resumen de próxima cita
+        Label lblTituloSeccion = new Label("Próxima Cita Médica");
+        lblTituloSeccion.setStyle("-fx-font-size: 16pt; -fx-font-weight: bold; -fx-text-fill: #003366;");
+
+        Label lblDetalleCita = new Label("🩺 Dr. Carlos Mendoza — Medicina General\n📅 Fecha: 15 de Octubre, 2026 | ⏰ 10:00 AM\n📍 Consultorio 204");
+        lblDetalleCita.setStyle("-fx-font-size: 13pt; -fx-text-fill: #333333; -fx-line-spacing: 5px;");
+
+        VBox tarjetaProximaCita = new VBox(10, lblTituloSeccion, lblDetalleCita);
+        tarjetaProximaCita.setPadding(new Insets(20));
+        tarjetaProximaCita.setStyle("-fx-background-color: #E8F0FE; -fx-background-radius: 12px; -fx-border-color: #B6D0E2; -fx-border-radius: 12px;");
+        tarjetaProximaCita.setMaxWidth(650);
+
+        // opciones del menú
+        Button btnBuscarMedico = crearBotonMenu("🔍 Buscar Médico", "Consulta especialistas y disponibilidad");
+        Button btnAgendarCita = crearBotonMenu("📅 Agendar Cita", "Reserva una nueva atención médica");
+        Button btnMisCitas = crearBotonMenu("📋 Mis Citas", "Revisa, reagenda o cancela tus citas");
+        Button btnHistorial = crearBotonMenu("👤 Mi Perfil e Historial", "Consulta tus datos y diagnósticos");
+
+        GridPane gridOpciones = new GridPane();
+        gridOpciones.setHgap(20);
+        gridOpciones.setVgap(20);
+        gridOpciones.setAlignment(Pos.CENTER);
+
+        gridOpciones.add(btnBuscarMedico, 0, 0);
+        gridOpciones.add(btnAgendarCita, 1, 0);
+        gridOpciones.add(btnMisCitas, 0, 1);
+        gridOpciones.add(btnHistorial, 1, 1);
+
+        VBox contenidoCentral = new VBox(25, tarjetaProximaCita, gridOpciones);
+        contenidoCentral.setAlignment(Pos.TOP_CENTER);
+        contenidoCentral.setPadding(new Insets(30));
+
+        ScrollPane scrollPane = new ScrollPane(contenidoCentral);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+
+        BorderPane root = new BorderPane();
+        root.setTop(header);
+        root.setCenter(scrollPane);
+
+        return new Scene(root, 750, 650);
+    }
+
+    // crear botones grandes
+    private Button crearBotonMenu(String titulo, String descripcion) {
+        Label lblTitulo = new Label(titulo);
+        lblTitulo.setStyle("-fx-font-size: 15pt; -fx-font-weight: bold; -fx-text-fill: #003366;");
+
+        Label lblSubtitulo = new Label(descripcion);
+        lblSubtitulo.setStyle("-fx-font-size: 11pt; -fx-text-fill: #555555;");
+        lblSubtitulo.setWrapText(true);
+
+        VBox boxTexto = new VBox(5, lblTitulo, lblSubtitulo);
+        boxTexto.setAlignment(Pos.CENTER_LEFT);
+
+        Button button = new Button();
+        button.setGraphic(boxTexto);
+        button.setPrefSize(290, 100);
+        button.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-cursor: hand;");
+
+        button.setOnMouseEntered(e -> button.setStyle("-fx-background-color: #F0F7FF; -fx-border-color: #003366; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-cursor: hand;"));
+        button.setOnMouseExited(e -> button.setStyle("-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-cursor: hand;"));
+
+        return button;
     }
 
     private boolean validarCorreo(String correo) {
-    // Acepta gmail, outlook, hotmail, yahoo, upv y dominios institucionales/educativos
     String regex = "^[A-Za-z0-9._%+-]+@(gmail\\.com|outlook\\.com|hotmail\\.com|yahoo\\.com|upv\\.edu\\.mx|.*\\.edu\\.mx)$";
     return correo != null && correo.matches(regex);
 }
@@ -187,7 +290,7 @@ public class App extends Application {
             String cssPath = getClass().getResource("styles.css").toExternalForm();
             scene.getStylesheets().add(cssPath);
         } catch (Exception e) {
-            // Manejo silencioso si no encuentra styles.css
+           
         }
     }
 

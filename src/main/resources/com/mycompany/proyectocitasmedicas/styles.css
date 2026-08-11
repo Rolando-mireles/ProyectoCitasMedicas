@@ -3,12 +3,12 @@
     -fx-font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Color del placeholder normal */
+
 .text-field, .password-field {
     -fx-prompt-text-fill: #888888;
 }
 
-/* Fuerza a mantener el placeholder visible cuando el campo se selecciona */
+
 .text-field:focused, .password-field:focused {
     -fx-prompt-text-fill: #A0A0A0;
 }
