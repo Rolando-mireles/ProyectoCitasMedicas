@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.mycompany.proyectocitasmedicas.componentes.Avatar?>
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -8,6 +10,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
@@ -15,59 +18,91 @@
             fx:controller="com.mycompany.proyectocitasmedicas.controlador.InicioControlador">
 
     <top>
-        <VBox styleClass="encabezado" spacing="4.0">
-            <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+        <VBox styleClass="encabezado" spacing="6.0">
+            <padding><Insets top="22.0" right="20.0" bottom="22.0" left="20.0"/></padding>
 
-            <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <VBox spacing="2.0">
-                    <Label text="Bienvenido," styleClass="saludo"/>
+                    <Label fx:id="lblSaludo" text="Hola," styleClass="saludo"/>
                     <Label fx:id="lblNombreUsuario" text="Paciente" styleClass="titulo-encabezado"/>
                 </VBox>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label text="&#9877;" styleClass="logo-caduceo"/>
+
+                <StackPane styleClass="boton-campana" onMouseClicked="#alIrNotificaciones">
+                    <Icono tipo="CAMPANA" tamano="23.0" styleClass="icono-claro"/>
+                    <Label fx:id="lblContadorAvisos" text="" styleClass="contador-avisos"
+                           StackPane.alignment="TOP_RIGHT" visible="false" managed="false"/>
+                </StackPane>
+
+                <Avatar fx:id="avatarUsuario"/>
             </HBox>
-            <Label text="Tu salud, sin barreras" styleClass="lema"/>
         </VBox>
     </top>
 
     <center>
         <ScrollPane fitToWidth="true" styleClass="lista">
-            <VBox spacing="16.0">
-                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+            <VBox spacing="18.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
 
-                <Label text="Proxima cita medica" styleClass="subtitulo-rosa"/>
-
-                <VBox fx:id="tarjetaProximaCita" styleClass="tarjeta-destacada" spacing="8.0"
-                      onMouseClicked="#alVerProximaCita">
-                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
-
-                    <HBox spacing="12.0" alignment="CENTER_LEFT">
-                        <Label fx:id="lblAvatarDoctor" text="DR" styleClass="avatar"/>
-                        <VBox spacing="2.0">
-                            <Label fx:id="lblDoctorProxima" text="-" styleClass="nombre-doctor"/>
-                            <Label fx:id="lblEspecialidadProxima" text="-" styleClass="especialidad"/>
-                        </VBox>
+                <!-- Proxima cita -->
+                <VBox spacing="10.0">
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="Tu proxima cita" styleClass="subtitulo-rosa"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblCuentaRegresiva" styleClass="insignia, insignia-info"/>
                     </HBox>
 
-                    <HBox spacing="8.0" alignment="CENTER_LEFT">
-                        <Label text="&#128197;" styleClass="icono-fila"/>
-                        <Label fx:id="lblCuandoProxima" text="-" styleClass="dato"/>
-                    </HBox>
+                    <VBox fx:id="tarjetaProximaCita" styleClass="tarjeta-destacada" spacing="10.0"
+                          onMouseClicked="#alVerProximaCita">
+                        <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
 
-                    <HBox spacing="8.0" alignment="CENTER_LEFT">
-                        <Label text="&#128205;" styleClass="icono-fila"/>
-                        <Label fx:id="lblLugarProxima" text="-" styleClass="dato"/>
-                    </HBox>
+                        <HBox spacing="12.0" alignment="CENTER_LEFT">
+                            <Avatar fx:id="avatarDoctor"/>
+                            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                <Label fx:id="lblDoctorProxima" text="-" styleClass="nombre-doctor"/>
+                                <Label fx:id="lblEspecialidadProxima" text="-" styleClass="especialidad"/>
+                            </VBox>
+                            <Label fx:id="lblEstadoProxima" text="-" styleClass="insignia"/>
+                        </HBox>
 
-                    <HBox spacing="6.0" alignment="CENTER_LEFT">
-                        <Label text="Estado:" styleClass="etiqueta-estado"/>
-                        <Label fx:id="lblEstadoProxima" text="-" styleClass="estado-pendiente"/>
-                    </HBox>
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <Icono tipo="CALENDARIO" tamano="15.0" styleClass="icono-rosa"/>
+                            <Label fx:id="lblCuandoProxima" text="-" styleClass="dato"/>
+                        </HBox>
+
+                        <HBox spacing="8.0" alignment="CENTER_LEFT">
+                            <Icono tipo="UBICACION" tamano="15.0" styleClass="icono-rosa"/>
+                            <Label fx:id="lblLugarProxima" text="-" styleClass="dato-suave"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox fx:id="cajaSinCitas" styleClass="tarjeta-plana" spacing="8.0"
+                          alignment="CENTER" visible="false" managed="false">
+                        <padding><Insets top="26.0" right="20.0" bottom="26.0" left="20.0"/></padding>
+                        <Icono tipo="CALENDARIO" tamano="38.0" styleClass="icono-tenue, icono-grande"/>
+                        <Label text="No tienes citas proximas" styleClass="titulo-vacio"/>
+                        <Label text="Agenda una consulta con alguno de nuestros especialistas."
+                               styleClass="vacio" maxWidth="Infinity"/>
+                    </VBox>
                 </VBox>
 
-                <Label fx:id="lblSinCitas" text="No tienes citas proximas. Agenda una desde el menu de abajo."
-                       styleClass="vacio" maxWidth="Infinity" visible="false" managed="false"/>
+                <!-- Resumen -->
+                <HBox spacing="10.0">
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblTotalProximas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Proximas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblTotalAtendidas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Atendidas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblTotalEspecialistas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Especialistas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                </HBox>
 
+                <!-- Accesos -->
                 <Label text="¿Que quieres hacer?" styleClass="subtitulo-rosa"/>
 
                 <GridPane hgap="12.0" vgap="12.0">
@@ -76,57 +111,50 @@
                         <ColumnConstraints percentWidth="50.0"/>
                     </columnConstraints>
 
-                    <VBox styleClass="tarjeta-menu" spacing="4.0" onMouseClicked="#alBuscarMedico"
+                    <VBox styleClass="tarjeta-menu" spacing="6.0" onMouseClicked="#alAgendarNueva"
                           GridPane.rowIndex="0" GridPane.columnIndex="0">
-                        <Label text="&#128269;" styleClass="icono-menu"/>
-                        <Label text="Buscar medico" styleClass="dato"/>
-                        <Label text="Consulta especialistas" styleClass="especialidad" wrapText="true"/>
-                    </VBox>
-
-                    <VBox styleClass="tarjeta-menu" spacing="4.0" onMouseClicked="#alAgendarCita"
-                          GridPane.rowIndex="0" GridPane.columnIndex="1">
-                        <Label text="&#128197;" styleClass="icono-menu"/>
+                        <Icono tipo="MAS" tamano="24.0" styleClass="icono-rosa"/>
                         <Label text="Agendar cita" styleClass="dato"/>
-                        <Label text="Reserva una atencion" styleClass="especialidad" wrapText="true"/>
+                        <Label text="Reserva una consulta" styleClass="texto-tenue" wrapText="true"/>
                     </VBox>
 
-                    <VBox styleClass="tarjeta-menu" spacing="4.0" onMouseClicked="#alIrMisCitas"
+                    <VBox styleClass="tarjeta-menu" spacing="6.0" onMouseClicked="#alBuscarMedico"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <Icono tipo="BUSCAR" tamano="24.0" styleClass="icono-rosa"/>
+                        <Label text="Buscar medico" styleClass="dato"/>
+                        <Label text="Explora especialidades" styleClass="texto-tenue" wrapText="true"/>
+                    </VBox>
+
+                    <VBox styleClass="tarjeta-menu" spacing="6.0" onMouseClicked="#alIrMisCitas"
                           GridPane.rowIndex="1" GridPane.columnIndex="0">
-                        <Label text="&#128203;" styleClass="icono-menu"/>
+                        <Icono tipo="CALENDARIO" tamano="24.0" styleClass="icono-rosa"/>
                         <Label text="Mis citas" styleClass="dato"/>
-                        <Label text="Reagenda o cancela" styleClass="especialidad" wrapText="true"/>
+                        <Label text="Reagenda o cancela" styleClass="texto-tenue" wrapText="true"/>
                     </VBox>
 
-                    <VBox styleClass="tarjeta-menu" spacing="4.0" onMouseClicked="#alIrPerfil"
+                    <VBox styleClass="tarjeta-menu" spacing="6.0" onMouseClicked="#alIrHistorial"
                           GridPane.rowIndex="1" GridPane.columnIndex="1">
-                        <Label text="&#128100;" styleClass="icono-menu"/>
-                        <Label text="Mi perfil" styleClass="dato"/>
-                        <Label text="Tus datos y resumen" styleClass="especialidad" wrapText="true"/>
+                        <Icono tipo="HISTORIAL" tamano="24.0" styleClass="icono-rosa"/>
+                        <Label text="Mi historial" styleClass="dato"/>
+                        <Label text="Consultas anteriores" styleClass="texto-tenue" wrapText="true"/>
                     </VBox>
                 </GridPane>
+
+                <!-- Pendiente de calificar -->
+                <VBox fx:id="cajaPorCalificar" styleClass="tarjeta" spacing="10.0"
+                      visible="false" managed="false" onMouseClicked="#alCalificarPendiente">
+                    <padding><Insets top="14.0" right="14.0" bottom="14.0" left="14.0"/></padding>
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Icono tipo="ESTRELLA" tamano="17.0" styleClass="estrella, estrella-activa"/>
+                        <Label text="Califica tu ultima consulta" styleClass="dato"/>
+                    </HBox>
+                    <Label fx:id="lblPorCalificar" styleClass="dato-suave" wrapText="true"/>
+                </VBox>
             </VBox>
         </ScrollPane>
     </center>
 
     <bottom>
-        <HBox styleClass="barra-inferior" alignment="CENTER" spacing="6.0">
-            <padding><Insets top="8.0" right="10.0" bottom="8.0" left="10.0"/></padding>
-
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu, item-menu-activo" onMouseClicked="#alIrInicio">
-                <Label text="&#127968;" styleClass="icono-menu"/>
-                <Label text="Inicio" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrMisCitas">
-                <Label text="&#128197;" styleClass="icono-menu"/>
-                <Label text="Mis citas" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrPerfil">
-                <Label text="&#128100;" styleClass="icono-menu"/>
-                <Label text="Perfil" styleClass="texto-menu"/>
-            </VBox>
-        </HBox>
+        <fx:include fx:id="barra" source="barra_inferior.fxml"/>
     </bottom>
 </BorderPane>

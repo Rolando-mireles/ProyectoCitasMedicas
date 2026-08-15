@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.EspecialidadesControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="10.0">
+            <padding><Insets top="18.0" right="20.0" bottom="22.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <VBox spacing="2.0">
+                    <Label text="Especialidades" styleClass="titulo-encabezado"/>
+                    <Label text="Paso 1 de 3 · Elige el area que necesitas" styleClass="saludo"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="16.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
+
+                <GridPane fx:id="rejillaEspecialidades" hgap="12.0" vgap="12.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0"/>
+                        <ColumnConstraints percentWidth="50.0"/>
+                    </columnConstraints>
+                </GridPane>
+
+                <Button text="Ver todos los medicos" styleClass="boton-claro" maxWidth="Infinity"
+                        onAction="#alVerTodos"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <fx:include fx:id="barra" source="barra_inferior.fxml"/>
+    </bottom>
+</BorderPane>

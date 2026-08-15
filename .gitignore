@@ -4,3 +4,6 @@
 *.log
 .idea/
 *.iml
+
+# Base de datos SQLite generada en tiempo de ejecucion
+*.db

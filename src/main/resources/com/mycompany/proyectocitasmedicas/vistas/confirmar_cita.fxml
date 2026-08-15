@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.mycompany.proyectocitasmedicas.componentes.Avatar?>
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -17,31 +19,34 @@
             fx:controller="com.mycompany.proyectocitasmedicas.controlador.ConfirmarCitaControlador">
 
     <top>
-        <VBox styleClass="encabezado" alignment="CENTER" spacing="6.0">
-            <padding><Insets top="16.0" right="20.0" bottom="18.0" left="20.0"/></padding>
+        <VBox styleClass="encabezado" spacing="12.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
 
-            <HBox>
-                <Button text="&#8592;" styleClass="flecha-atras" onAction="#alVolver"/>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <VBox spacing="2.0">
+                    <Label text="Confirmar cita" styleClass="titulo-encabezado"/>
+                    <Label text="Paso 3 de 3" styleClass="saludo"/>
+                </VBox>
             </HBox>
-            <Label text="&#9877;" styleClass="logo-caduceo"/>
-            <Label text="MediCita" styleClass="titulo-encabezado"/>
-            <Label text="Tu salud, sin barreras" styleClass="lema"/>
         </VBox>
     </top>
 
     <center>
         <ScrollPane fitToWidth="true" styleClass="lista">
-            <VBox spacing="14.0">
-                <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+            <VBox spacing="16.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
 
-                <Label text="Confirmar cita" styleClass="titulo-seccion" maxWidth="Infinity"/>
-                <Label text="Revisa los detalles de tu cita" styleClass="subtitulo-seccion" maxWidth="Infinity"/>
-
-                <VBox styleClass="tarjeta" spacing="10.0">
+                <!-- Resumen -->
+                <VBox styleClass="tarjeta" spacing="11.0">
                     <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
 
                     <HBox spacing="12.0" alignment="CENTER_LEFT">
-                        <Label fx:id="lblAvatarDoctor" text="DR" styleClass="avatar"/>
+                        <Avatar fx:id="avatarDoctor"/>
                         <VBox spacing="2.0">
                             <Label fx:id="lblNombreDoctor" text="-" styleClass="nombre-doctor"/>
                             <Label fx:id="lblEspecialidadDoctor" text="-" styleClass="especialidad"/>
@@ -51,7 +56,7 @@
                     <Separator/>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#128197;" styleClass="icono-fila"/>
+                        <Icono tipo="CALENDARIO" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Fecha" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblFecha" text="-" styleClass="valor"/>
@@ -60,7 +65,7 @@
                     <Separator/>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#128336;" styleClass="icono-fila"/>
+                        <Icono tipo="RELOJ" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Hora" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblHora" text="-" styleClass="valor"/>
@@ -69,56 +74,61 @@
                     <Separator/>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#128205;" styleClass="icono-fila"/>
+                        <Icono tipo="UBICACION" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Lugar" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblLugar" text="-" styleClass="valor"/>
                     </HBox>
                 </VBox>
 
+                <!-- Tipo de consulta -->
+                <Label text="Tipo de consulta" styleClass="subtitulo-rosa"/>
+                <VBox fx:id="contenedorTipos" spacing="8.0"/>
+
+                <!-- Datos de contacto -->
+                <Label text="Datos de contacto" styleClass="subtitulo-rosa"/>
+
                 <VBox spacing="6.0">
-                    <Label text="Nombre del paciente:" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtNombrePaciente" promptText="Ej. Maria Lopez Perez" styleClass="campo"/>
+                    <Label text="Nombre del paciente" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtNombrePaciente" promptText="Maria Lopez Perez" styleClass="campo"/>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Motivo de consulta:" styleClass="etiqueta-campo"/>
-                    <TextArea fx:id="txtMotivo" promptText="Describa su motivo"
+                    <Label text="Motivo de la consulta" styleClass="etiqueta-campo"/>
+                    <TextArea fx:id="txtMotivo" promptText="Describe brevemente que te trae a consulta"
                               styleClass="campo, campo-area" wrapText="true" prefRowCount="3"/>
+                    <Label fx:id="lblContadorMotivo" text="0 / 200" styleClass="texto-tenue"/>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Telefono de contacto:" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtTelefono" promptText="10 digitos sin espacios" styleClass="campo"/>
+                    <Label text="Telefono de contacto" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="TELEFONO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtTelefono" promptText="10 digitos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
                 </VBox>
 
-                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity" visible="false" managed="false"/>
+                <!-- Total -->
+                <HBox styleClass="tarjeta-plana" alignment="CENTER_LEFT" spacing="10.0">
+                    <padding><Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/></padding>
+                    <Icono tipo="DINERO" tamano="18.0" styleClass="icono-rosa"/>
+                    <VBox spacing="1.0">
+                        <Label text="Costo estimado" styleClass="dato"/>
+                        <Label fx:id="lblDetalleCosto" text="-" styleClass="texto-tenue"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblCostoTotal" text="-" styleClass="metrica-numero"/>
+                </HBox>
 
-                <Button text="Enviar solicitud" styleClass="boton-rosa" maxWidth="Infinity" onAction="#alEnviarSolicitud"/>
-                <Button text="Cambiar fecha u hora" styleClass="boton-claro" maxWidth="Infinity" onAction="#alVolver"/>
+                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Enviar solicitud" styleClass="boton-rosa" maxWidth="Infinity"
+                        onAction="#alEnviarSolicitud"/>
+                <Button text="Cambiar fecha u hora" styleClass="boton-neutro" maxWidth="Infinity"
+                        onAction="#alVolver"/>
             </VBox>
         </ScrollPane>
     </center>
-
-    <bottom>
-        <HBox styleClass="barra-inferior" alignment="CENTER" spacing="6.0">
-            <padding><Insets top="8.0" right="10.0" bottom="8.0" left="10.0"/></padding>
-
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrInicio">
-                <Label text="&#127968;" styleClass="icono-menu"/>
-                <Label text="Inicio" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrMisCitas">
-                <Label text="&#128197;" styleClass="icono-menu"/>
-                <Label text="Mis citas" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrPerfil">
-                <Label text="&#128100;" styleClass="icono-menu"/>
-                <Label text="Perfil" styleClass="texto-menu"/>
-            </VBox>
-        </HBox>
-    </bottom>
 </BorderPane>

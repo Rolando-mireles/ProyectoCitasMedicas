@@ -82,7 +82,44 @@ public abstract class ControladorBase {
     }
 
     @FXML
+    public void alIrHistorial() {
+        navegador.irLimpiando(Vista.HISTORIAL);
+    }
+
+    @FXML
     public void alIrPerfil() {
         navegador.irLimpiando(Vista.PERFIL);
+    }
+
+    /** Arranca el flujo de agendado desde cero. */
+    @FXML
+    public void alAgendarNueva() {
+        sesion.limpiarBorrador();
+        navegador.ir(Vista.ESPECIALIDADES);
+    }
+
+    @FXML
+    public void alIrNotificaciones() {
+        navegador.ir(Vista.NOTIFICACIONES);
+    }
+
+    @FXML
+    public void alIrFichaMedica() {
+        navegador.ir(Vista.FICHA_MEDICA);
+    }
+
+    @FXML
+    public void alIrConfiguracion() {
+        navegador.ir(Vista.CONFIGURACION);
+    }
+
+    @FXML
+    public void alIrAyuda() {
+        navegador.ir(Vista.AYUDA);
+    }
+
+    @FXML
+    public void alIrAcercaDe() {
+        navegador.ir(Vista.ACERCA_DE);
     }
 }

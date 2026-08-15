@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.RecuperarControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="10.0">
+            <padding><Insets top="18.0" right="20.0" bottom="22.0" left="20.0"/></padding>
+
+            <HBox>
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+            </HBox>
+            <Label text="Recuperar contrasena" styleClass="titulo-encabezado"/>
+            <Label text="Verificamos tu identidad y eliges una nueva" styleClass="lema"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="14.0">
+                <padding><Insets top="22.0" right="24.0" bottom="26.0" left="24.0"/></padding>
+
+                <Label text="Como no contamos con servidor de correo, verificamos tu identidad con el telefono que registraste al crear la cuenta."
+                       styleClass="nota-informativa" maxWidth="Infinity"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Correo de tu cuenta" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="SOBRE" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtCorreo" promptText="usuario@gmail.com"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Telefono registrado" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="TELEFONO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtTelefono" promptText="10 digitos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Contrasena nueva" styleClass="etiqueta-campo"/>
+                    <PasswordField fx:id="txtNueva" promptText="Minimo 6 caracteres con letra y numero"
+                                   styleClass="campo"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Confirmar contrasena nueva" styleClass="etiqueta-campo"/>
+                    <PasswordField fx:id="txtConfirmacion" promptText="Repitela" styleClass="campo"/>
+                </VBox>
+
+                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Restablecer contrasena" styleClass="boton-rosa" maxWidth="Infinity"
+                        onAction="#alRestablecer"/>
+
+                <HBox alignment="CENTER">
+                    <Hyperlink text="Volver al inicio de sesion" styleClass="enlace" onAction="#alVolver"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

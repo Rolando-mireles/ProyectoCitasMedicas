@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.ConfiguracionControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="10.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <Label text="Configuracion" styleClass="titulo-encabezado"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="16.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
+
+                <Label text="Recordatorios" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta" spacing="12.0">
+                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="CAMPANA" tamano="17.0" styleClass="icono-tenue"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Recordarme mis citas" styleClass="dato"/>
+                            <Label text="Recibe un aviso antes de cada consulta" styleClass="texto-tenue"/>
+                        </VBox>
+                        <CheckBox fx:id="chkRecordatorios" styleClass="interruptor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <VBox spacing="8.0">
+                        <Label text="¿Con cuanta anticipacion?" styleClass="etiqueta-campo"/>
+                        <FlowPane fx:id="contenedorHoras" hgap="8.0" vgap="8.0"/>
+                    </VBox>
+                </VBox>
+
+                <Label text="Otros avisos" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta" spacing="12.0">
+                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="RELOJ" tamano="17.0" styleClass="icono-tenue"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Citas por confirmar" styleClass="dato"/>
+                            <Label text="Avisame si una cita sigue pendiente" styleClass="texto-tenue"/>
+                        </VBox>
+                        <CheckBox fx:id="chkPorConfirmar" styleClass="interruptor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="ESTRELLA" tamano="17.0" styleClass="icono-tenue"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Consultas por calificar" styleClass="dato"/>
+                            <Label text="Recuerdame opinar despues de la consulta" styleClass="texto-tenue"/>
+                        </VBox>
+                        <CheckBox fx:id="chkPorCalificar" styleClass="interruptor"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblMensaje" styleClass="mensaje-exito" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Guardar preferencias" styleClass="boton-rosa" maxWidth="Infinity"
+                        onAction="#alGuardar"/>
+
+                <Label text="Datos" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta" spacing="6.0">
+                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
+                    <Label text="Base de datos" styleClass="dato"/>
+                    <Label fx:id="lblRutaBd" text="-" styleClass="texto-tenue" wrapText="true"/>
+                    <Label text="Tus citas y tu ficha se guardan en este archivo, en tu propia computadora."
+                           styleClass="texto-tenue" wrapText="true"/>
+                </VBox>
+
+                <Button text="Borrar mis notificaciones" styleClass="boton-peligro" maxWidth="Infinity"
+                        onAction="#alBorrarNotificaciones"/>
+
+                <Region prefHeight="4.0"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.mycompany.proyectocitasmedicas.componentes.Avatar?>
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -16,9 +18,9 @@
 
     <top>
         <VBox styleClass="encabezado" alignment="CENTER" spacing="8.0">
-            <padding><Insets top="24.0" right="20.0" bottom="22.0" left="20.0"/></padding>
+            <padding><Insets top="28.0" right="20.0" bottom="26.0" left="20.0"/></padding>
 
-            <Label fx:id="lblIniciales" text="?" styleClass="avatar"/>
+            <Avatar fx:id="avatarUsuario"/>
             <Label fx:id="lblNombre" text="Paciente" styleClass="titulo-encabezado"/>
             <Label fx:id="lblCorreo" text="-" styleClass="lema"/>
         </VBox>
@@ -27,15 +29,40 @@
     <center>
         <ScrollPane fitToWidth="true" styleClass="lista">
             <VBox spacing="16.0">
-                <padding><Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
 
-                <Label text="Mis datos" styleClass="subtitulo-rosa"/>
+                <!-- Metricas -->
+                <HBox spacing="10.0">
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblTotalCitas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Citas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblProximas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Proximas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblAtendidas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Atendidas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                    <VBox styleClass="tarjeta-metrica" spacing="2.0" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblCanceladas" text="0" styleClass="metrica-numero"/>
+                        <Label text="Canceladas" styleClass="metrica-etiqueta"/>
+                    </VBox>
+                </HBox>
 
-                <VBox styleClass="tarjeta" spacing="10.0">
+                <!-- Datos -->
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Mis datos" styleClass="subtitulo-rosa"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Editar" styleClass="enlace" onAction="#alEditar"/>
+                </HBox>
+
+                <VBox styleClass="tarjeta" spacing="11.0">
                     <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#128100;" styleClass="icono-fila"/>
+                        <Icono tipo="USUARIO" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Nombre" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblNombreCompleto" text="-" styleClass="valor"/>
@@ -44,7 +71,7 @@
                     <Separator/>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#9993;" styleClass="icono-fila"/>
+                        <Icono tipo="SOBRE" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Correo" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblCorreoDetalle" text="-" styleClass="valor"/>
@@ -53,74 +80,97 @@
                     <Separator/>
 
                     <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="&#128222;" styleClass="icono-fila"/>
+                        <Icono tipo="TELEFONO" tamano="16.0" styleClass="icono-tenue"/>
                         <Label text="Telefono" styleClass="dato"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Label fx:id="lblTelefono" text="-" styleClass="valor"/>
                     </HBox>
                 </VBox>
 
-                <Label text="Resumen de mis citas" styleClass="subtitulo-rosa"/>
-
-                <VBox styleClass="tarjeta" spacing="10.0">
-                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
-
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="Total de citas" styleClass="dato"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="lblTotalCitas" text="0" styleClass="valor"/>
-                    </HBox>
-
-                    <Separator/>
-
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="Confirmadas" styleClass="dato"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="lblConfirmadas" text="0" styleClass="estado-confirmada"/>
-                    </HBox>
-
-                    <Separator/>
-
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="Pendientes" styleClass="dato"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="lblPendientes" text="0" styleClass="estado-pendiente"/>
-                    </HBox>
-
-                    <Separator/>
-
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label text="Canceladas" styleClass="dato"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="lblCanceladas" text="0" styleClass="estado-cancelada"/>
+                <!-- Especialista mas visitado -->
+                <VBox fx:id="cajaFavorito" spacing="8.0" visible="false" managed="false">
+                    <Label text="Tu especialista mas visitado" styleClass="subtitulo-rosa"/>
+                    <HBox styleClass="tarjeta-plana" spacing="12.0" alignment="CENTER_LEFT">
+                        <padding><Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/></padding>
+                        <Avatar fx:id="avatarFavorito"/>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblFavorito" text="-" styleClass="nombre-doctor"/>
+                            <Label fx:id="lblFavoritoDetalle" text="-" styleClass="especialidad"/>
+                        </VBox>
                     </HBox>
                 </VBox>
 
-                <Button text="Ver mis citas" styleClass="boton-claro" maxWidth="Infinity" onAction="#alIrMisCitas"/>
-                <Button text="Cerrar sesion" styleClass="boton-peligro" maxWidth="Infinity" onAction="#alCerrarSesion"/>
+                <!-- Mas apartados -->
+                <Label text="Mi cuenta" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta" spacing="0.0">
+                    <HBox styleClass="fila-menu" alignment="CENTER_LEFT" spacing="12.0"
+                          onMouseClicked="#alIrFichaMedica">
+                        <Icono tipo="CRUZ_MEDICA" tamano="18.0" styleClass="icono-rosa"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Mi ficha medica" styleClass="dato"/>
+                            <Label text="Tipo de sangre, alergias y contacto de emergencia"
+                                   styleClass="texto-tenue" wrapText="true"/>
+                        </VBox>
+                        <Icono tipo="CHEVRON_DERECHA" tamano="16.0" styleClass="icono-tenue"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox styleClass="fila-menu" alignment="CENTER_LEFT" spacing="12.0"
+                          onMouseClicked="#alIrNotificaciones">
+                        <Icono tipo="CAMPANA" tamano="18.0" styleClass="icono-rosa"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Notificaciones" styleClass="dato"/>
+                            <Label fx:id="lblResumenAvisos" text="Sin avisos" styleClass="texto-tenue"/>
+                        </VBox>
+                        <Icono tipo="CHEVRON_DERECHA" tamano="16.0" styleClass="icono-tenue"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox styleClass="fila-menu" alignment="CENTER_LEFT" spacing="12.0"
+                          onMouseClicked="#alIrConfiguracion">
+                        <Icono tipo="FILTRO" tamano="18.0" styleClass="icono-rosa"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Configuracion" styleClass="dato"/>
+                            <Label text="Recordatorios y preferencias" styleClass="texto-tenue"/>
+                        </VBox>
+                        <Icono tipo="CHEVRON_DERECHA" tamano="16.0" styleClass="icono-tenue"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox styleClass="fila-menu" alignment="CENTER_LEFT" spacing="12.0"
+                          onMouseClicked="#alIrAyuda">
+                        <Icono tipo="INFORMACION" tamano="18.0" styleClass="icono-rosa"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Ayuda" styleClass="dato"/>
+                            <Label text="Preguntas frecuentes" styleClass="texto-tenue"/>
+                        </VBox>
+                        <Icono tipo="CHEVRON_DERECHA" tamano="16.0" styleClass="icono-tenue"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox styleClass="fila-menu" alignment="CENTER_LEFT" spacing="12.0"
+                          onMouseClicked="#alIrAcercaDe">
+                        <Icono tipo="MALETIN" tamano="18.0" styleClass="icono-rosa"/>
+                        <VBox spacing="1.0" HBox.hgrow="ALWAYS">
+                            <Label text="Acerca de MediCita" styleClass="dato"/>
+                            <Label text="Version, equipo y tecnologias" styleClass="texto-tenue"/>
+                        </VBox>
+                        <Icono tipo="CHEVRON_DERECHA" tamano="16.0" styleClass="icono-tenue"/>
+                    </HBox>
+                </VBox>
+
+                <Button text="Cerrar sesion" styleClass="boton-peligro" maxWidth="Infinity"
+                        onAction="#alCerrarSesion"/>
             </VBox>
         </ScrollPane>
     </center>
 
     <bottom>
-        <HBox styleClass="barra-inferior" alignment="CENTER" spacing="6.0">
-            <padding><Insets top="8.0" right="10.0" bottom="8.0" left="10.0"/></padding>
-
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrInicio">
-                <Label text="&#127968;" styleClass="icono-menu"/>
-                <Label text="Inicio" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu" onMouseClicked="#alIrMisCitas">
-                <Label text="&#128197;" styleClass="icono-menu"/>
-                <Label text="Mis citas" styleClass="texto-menu"/>
-            </VBox>
-            <VBox alignment="CENTER" spacing="4.0" HBox.hgrow="ALWAYS"
-                  styleClass="item-menu, item-menu-activo" onMouseClicked="#alIrPerfil">
-                <Label text="&#128100;" styleClass="icono-menu"/>
-                <Label text="Perfil" styleClass="texto-menu"/>
-            </VBox>
-        </HBox>
+        <fx:include fx:id="barra" source="barra_inferior.fxml"/>
     </bottom>
 </BorderPane>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Barra de navegacion compartida. Las pantallas la insertan con fx:include
+     y llaman a marcarActiva() para resaltar su pestana. -->
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.mycompany.proyectocitasmedicas.controlador.BarraInferiorControlador"
+      styleClass="barra-inferior" alignment="CENTER" spacing="4.0">
+
+    <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/></padding>
+
+    <VBox fx:id="itemInicio" alignment="CENTER" spacing="3.0" HBox.hgrow="ALWAYS"
+          styleClass="item-menu" onMouseClicked="#alIrInicio">
+        <Icono tipo="CASA" tamano="21.0"/>
+        <Label text="Inicio" styleClass="texto-menu"/>
+    </VBox>
+
+    <VBox fx:id="itemCitas" alignment="CENTER" spacing="3.0" HBox.hgrow="ALWAYS"
+          styleClass="item-menu" onMouseClicked="#alIrMisCitas">
+        <Icono tipo="CALENDARIO" tamano="21.0"/>
+        <Label text="Mis citas" styleClass="texto-menu"/>
+    </VBox>
+
+    <VBox fx:id="itemHistorial" alignment="CENTER" spacing="3.0" HBox.hgrow="ALWAYS"
+          styleClass="item-menu" onMouseClicked="#alIrHistorial">
+        <Icono tipo="HISTORIAL" tamano="21.0"/>
+        <Label text="Historial" styleClass="texto-menu"/>
+    </VBox>
+
+    <VBox fx:id="itemPerfil" alignment="CENTER" spacing="3.0" HBox.hgrow="ALWAYS"
+          styleClass="item-menu" onMouseClicked="#alIrPerfil">
+        <Icono tipo="USUARIO" tamano="21.0"/>
+        <Label text="Perfil" styleClass="texto-menu"/>
+    </VBox>
+</HBox>

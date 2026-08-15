@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.EditarPerfilControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="12.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <Label text="Editar perfil" styleClass="titulo-encabezado"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="14.0">
+                <padding><Insets top="20.0" right="24.0" bottom="26.0" left="24.0"/></padding>
+
+                <Label text="Datos personales" styleClass="subtitulo-rosa"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Nombre(s)" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtNombre" styleClass="campo"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Apellidos" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtApellidos" styleClass="campo"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Telefono" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="TELEFONO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtTelefono" promptText="10 digitos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Correo electronico" styleClass="etiqueta-campo"/>
+                    <TextField fx:id="txtCorreo" styleClass="campo" disable="true"/>
+                    <Label text="El correo identifica tu cuenta y no se puede cambiar."
+                           styleClass="texto-tenue"/>
+                </VBox>
+
+                <Label fx:id="lblMensajeDatos" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Guardar cambios" styleClass="boton-rosa" maxWidth="Infinity"
+                        onAction="#alGuardarDatos"/>
+
+                <Label text="Seguridad" styleClass="subtitulo-rosa"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Contrasena actual" styleClass="etiqueta-campo"/>
+                    <PasswordField fx:id="txtActual" promptText="Tu contrasena de ahora" styleClass="campo"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Contrasena nueva" styleClass="etiqueta-campo"/>
+                    <PasswordField fx:id="txtNueva" promptText="Minimo 6 caracteres" styleClass="campo"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Confirmar contrasena nueva" styleClass="etiqueta-campo"/>
+                    <PasswordField fx:id="txtConfirmacion" promptText="Repitela" styleClass="campo"/>
+                </VBox>
+
+                <Label fx:id="lblMensajeClave" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Cambiar contrasena" styleClass="boton-claro" maxWidth="Infinity"
+                        onAction="#alCambiarContrasena"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

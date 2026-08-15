@@ -1,9 +1,13 @@
 module com.mycompany.proyectocitasmedicas {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
+    requires org.xerial.sqlitejdbc;
 
-    // FXMLLoader construye los controladores por reflexion.
+    // FXMLLoader construye por reflexion los controladores y los componentes
+    // que las plantillas instancian (por ejemplo <Icono/>).
     opens com.mycompany.proyectocitasmedicas to javafx.fxml;
+    opens com.mycompany.proyectocitasmedicas.componentes to javafx.fxml;
     opens com.mycompany.proyectocitasmedicas.controlador to javafx.fxml;
     opens com.mycompany.proyectocitasmedicas.navegacion to javafx.fxml;
 

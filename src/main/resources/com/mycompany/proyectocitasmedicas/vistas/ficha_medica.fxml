@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.FichaMedicaControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="10.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                    <Label text="Mi ficha medica" styleClass="titulo-encabezado"/>
+                    <Label fx:id="lblProgreso" text="-" styleClass="saludo"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="16.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
+
+                <Label text="Estos datos se muestran al consultorio cuando agendas. Todos son opcionales, pero ayudan en una urgencia."
+                       styleClass="nota-informativa" maxWidth="Infinity"/>
+
+                <Label text="Tipo de sangre" styleClass="subtitulo-rosa"/>
+                <FlowPane fx:id="contenedorTiposSangre" hgap="8.0" vgap="8.0"/>
+
+                <Label text="Antecedentes" styleClass="subtitulo-rosa"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Alergias" styleClass="etiqueta-campo"/>
+                    <TextArea fx:id="txtAlergias" promptText="Penicilina, mariscos, polen..."
+                              styleClass="campo, campo-area" wrapText="true" prefRowCount="2"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Padecimientos cronicos" styleClass="etiqueta-campo"/>
+                    <TextArea fx:id="txtPadecimientos" promptText="Diabetes, hipertension, asma..."
+                              styleClass="campo, campo-area" wrapText="true" prefRowCount="2"/>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Medicamentos que tomas" styleClass="etiqueta-campo"/>
+                    <TextArea fx:id="txtMedicamentos" promptText="Nombre y dosis"
+                              styleClass="campo, campo-area" wrapText="true" prefRowCount="2"/>
+                </VBox>
+
+                <Label text="Contacto de emergencia" styleClass="subtitulo-rosa"/>
+
+                <VBox spacing="6.0">
+                    <Label text="Nombre" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="USUARIO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtContactoNombre" promptText="A quien avisamos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6.0">
+                    <Label text="Telefono" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="TELEFONO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtContactoTelefono" promptText="10 digitos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
+
+                <Button text="Guardar ficha" styleClass="boton-rosa" maxWidth="Infinity"
+                        onAction="#alGuardar"/>
+
+                <Region prefHeight="4.0"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

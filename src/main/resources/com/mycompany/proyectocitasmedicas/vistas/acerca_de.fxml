@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.AcercaDeControlador">
+
+    <top>
+        <VBox styleClass="encabezado" alignment="CENTER" spacing="8.0">
+            <padding><Insets top="18.0" right="20.0" bottom="26.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+            </HBox>
+            <Icono tipo="CRUZ_MEDICA" tamano="44.0" styleClass="icono-claro, icono-grande"/>
+            <Label text="MediCita" styleClass="titulo-encabezado"/>
+            <Label fx:id="lblVersion" text="-" styleClass="lema"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="16.0">
+                <padding><Insets top="20.0" right="20.0" bottom="24.0" left="20.0"/></padding>
+
+                <Label text="Sistema de gestion de citas medicas desarrollado como proyecto escolar. Permite al paciente buscar especialistas, agendar, reagendar y cancelar consultas, llevar su expediente y calificar la atencion recibida."
+                       styleClass="parrafo" maxWidth="Infinity"/>
+
+                <Label text="El equipo" styleClass="subtitulo-rosa"/>
+
+                <VBox fx:id="contenedorEquipo" styleClass="tarjeta" spacing="0.0"/>
+
+                <Label text="Tecnologias" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta" spacing="11.0">
+                    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Lenguaje" styleClass="dato"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblJava" text="-" styleClass="valor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Interfaz" styleClass="dato"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="JavaFX con FXML y CSS" styleClass="valor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Base de datos" styleClass="dato"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="SQLite" styleClass="valor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Seguridad" styleClass="dato"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="PBKDF2-HMAC-SHA256" styleClass="valor"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <Label text="Construccion" styleClass="dato"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Apache Maven" styleClass="valor"/>
+                    </HBox>
+                </VBox>
+
+                <Label text="Arquitectura" styleClass="subtitulo-rosa"/>
+
+                <VBox styleClass="tarjeta-plana" spacing="8.0">
+                    <padding><Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/></padding>
+                    <Label text="El proyecto esta separado en capas: modelo, datos, servicio, navegacion, controlador, componentes y util. Cada capa solo conoce a la de abajo, asi que se puede cambiar la interfaz sin tocar las reglas del negocio, o cambiar el almacenamiento sin tocar las pantallas."
+                           styleClass="parrafo" maxWidth="Infinity"/>
+                    <Label fx:id="lblEstadisticas" text="-" styleClass="texto-tenue" wrapText="true"/>
+                </VBox>
+
+                <Region prefHeight="4.0"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

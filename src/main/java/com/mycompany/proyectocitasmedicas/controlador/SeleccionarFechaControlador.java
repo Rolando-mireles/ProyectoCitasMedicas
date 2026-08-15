@@ -1,12 +1,13 @@
 package com.mycompany.proyectocitasmedicas.controlador;
 
+import com.mycompany.proyectocitasmedicas.componentes.Avatar;
+import com.mycompany.proyectocitasmedicas.componentes.Aviso;
 import com.mycompany.proyectocitasmedicas.modelo.Cita;
 import com.mycompany.proyectocitasmedicas.modelo.Doctor;
 import com.mycompany.proyectocitasmedicas.navegacion.ControladorBase;
 import com.mycompany.proyectocitasmedicas.navegacion.Sesion;
 import com.mycompany.proyectocitasmedicas.navegacion.Vista;
 import com.mycompany.proyectocitasmedicas.servicio.ValidacionException;
-import com.mycompany.proyectocitasmedicas.util.Dialogos;
 import com.mycompany.proyectocitasmedicas.util.Formatos;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -22,25 +23,27 @@ import java.time.format.TextStyle;
 import java.util.List;
 
 /**
- * Calendario funcional: dibuja el mes, deja elegir un dia no pasado y muestra
+ * Calendario funcional: dibuja el mes, marca los dias con cupo real y muestra
  * solo los horarios que el medico tiene libres. Sirve tanto para agendar una
  * cita nueva como para reagendar una existente.
  */
 public class SeleccionarFechaControlador extends ControladorBase {
 
     /** Cuantos meses hacia adelante se permite agendar. */
-    private static final int MESES_MAXIMOS = 6;
+    private static final int MESES_MAXIMOS = 3;
 
     @FXML
     private Label lblTitulo;
     @FXML
-    private Label lblAvatarDoctor;
+    private Label lblPaso;
+    @FXML
+    private Avatar avatarDoctor;
     @FXML
     private Label lblNombreDoctor;
     @FXML
     private Label lblEspecialidadDoctor;
     @FXML
-    private Label lblConsultorioDoctor;
+    private Label lblDiasDoctor;
     @FXML
     private Label lblMes;
     @FXML
@@ -49,6 +52,8 @@ public class SeleccionarFechaControlador extends ControladorBase {
     private Button btnMesSiguiente;
     @FXML
     private GridPane rejillaDias;
+    @FXML
+    private Label lblTituloHoras;
     @FXML
     private FlowPane contenedorHoras;
     @FXML
@@ -74,13 +79,14 @@ public class SeleccionarFechaControlador extends ControladorBase {
         }
 
         boolean reagendando = sesion.getModo() == Sesion.Modo.REAGENDAR;
-        lblTitulo.setText(reagendando ? "Reagendar cita" : "Seleccionar fecha");
-        btnSiguiente.setText(reagendando ? "Guardar cambio" : "Siguiente");
+        lblTitulo.setText(reagendando ? "Reagendar cita" : "Elige fecha y hora");
+        lblPaso.setText(reagendando ? "Mueve tu cita a otro momento" : "Paso 2 de 3");
+        btnSiguiente.setText(reagendando ? "Guardar cambio" : "Continuar");
 
-        lblAvatarDoctor.setText(doctor.getIniciales());
+        avatarDoctor.mostrar(doctor.getIniciales(), doctor.getNombre());
         lblNombreDoctor.setText(doctor.getNombre());
         lblEspecialidadDoctor.setText(doctor.getEspecialidad());
-        lblConsultorioDoctor.setText(doctor.getConsultorio());
+        lblDiasDoctor.setText("Atiende " + doctor.getAgenda().resumenDias());
 
         LocalDate referencia = sesion.getFechaSeleccionada() != null
                 ? sesion.getFechaSeleccionada()
@@ -127,22 +133,32 @@ public class SeleccionarFechaControlador extends ControladorBase {
         DayOfWeek[] dias = {DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY,
                 DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY};
         for (int i = 0; i < dias.length; i++) {
-            String nombre = dias[i].getDisplayName(TextStyle.SHORT, Formatos.ES_MX);
+            String nombre = dias[i].getDisplayName(TextStyle.SHORT, Formatos.ES_MX).replace(".", "");
             Label etiqueta = new Label(nombre.toUpperCase(Formatos.ES_MX));
             etiqueta.getStyleClass().add("dia-semana");
             rejillaDias.add(etiqueta, i, 0);
         }
     }
 
+    /**
+     * Un dia solo es elegible si no quedo atras, el medico atiende ese dia de
+     * la semana y ademas queda al menos un horario libre.
+     */
     private Button crearBotonDia(LocalDate fecha, LocalDate hoy) {
         Button boton = new Button(String.valueOf(fecha.getDayOfMonth()));
         boton.getStyleClass().add("dia");
 
         boolean pasado = fecha.isBefore(hoy);
-        if (pasado) {
+        boolean conCupo = !pasado && !horariosDe(fecha).isEmpty();
+
+        if (!conCupo) {
             boton.getStyleClass().add("dia-deshabilitado");
             boton.setDisable(true);
-        } else if (fecha.equals(sesion.getFechaSeleccionada())) {
+        } else {
+            boton.getStyleClass().add("dia-con-cupo");
+        }
+
+        if (fecha.equals(sesion.getFechaSeleccionada())) {
             boton.getStyleClass().add("dia-elegido");
         } else if (fecha.equals(hoy)) {
             boton.getStyleClass().add("dia-hoy");
@@ -175,20 +191,25 @@ public class SeleccionarFechaControlador extends ControladorBase {
 
     // --- Horarios ----------------------------------------------------------
 
+    private List<LocalTime> horariosDe(LocalDate fecha) {
+        return servicios.citas().horariosDisponibles(doctor, usuarioActual(), fecha, folioQueSeIgnora());
+    }
+
     private void dibujarHorarios() {
         contenedorHoras.getChildren().clear();
         LocalDate fecha = sesion.getFechaSeleccionada();
 
         if (fecha == null) {
-            mostrarAvisoDeHoras("Elige un dia para ver los horarios.");
+            lblTituloHoras.setText("Horarios disponibles");
+            mostrarAvisoDeHoras("Elige un dia del calendario para ver los horarios.");
             return;
         }
 
-        List<LocalTime> disponibles = servicios.citas()
-                .horariosDisponibles(doctor, fecha, folioQueSeIgnora());
+        lblTituloHoras.setText("Horarios del " + Formatos.fechaConDia(fecha).toLowerCase(Formatos.ES_MX));
+        List<LocalTime> disponibles = horariosDe(fecha);
 
         if (disponibles.isEmpty()) {
-            mostrarAvisoDeHoras("No hay horarios disponibles el " + Formatos.fechaLarga(fecha) + ".");
+            mostrarAvisoDeHoras("No queda cupo ese dia. Prueba con otra fecha.");
             return;
         }
 
@@ -257,12 +278,10 @@ public class SeleccionarFechaControlador extends ControladorBase {
         Cita cita = sesion.getCitaSeleccionada();
         try {
             servicios.citas().reagendar(cita, sesion.getFechaSeleccionada(), sesion.getHoraSeleccionada());
-            Dialogos.informacion("Cita reagendada",
-                    "Tu cita quedo para el " + Formatos.fechaLarga(cita.getFecha())
-                            + " a las " + Formatos.hora(cita.getHora())
-                            + ".\nQueda pendiente de confirmacion del consultorio.");
             sesion.limpiarBorrador();
             navegador.irLimpiando(Vista.MIS_CITAS);
+            Aviso.exito("Cita movida al " + Formatos.fechaLarga(cita.getFecha())
+                    + " a las " + Formatos.hora(cita.getHora()));
         } catch (ValidacionException e) {
             mostrarError(lblMensaje, e.getMessage());
             dibujarHorarios();

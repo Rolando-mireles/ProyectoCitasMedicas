@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
@@ -9,6 +10,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
@@ -16,13 +18,16 @@
             fx:controller="com.mycompany.proyectocitasmedicas.controlador.RegistroControlador">
 
     <top>
-        <VBox styleClass="encabezado" alignment="CENTER" spacing="6.0">
-            <padding><Insets top="16.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+        <VBox styleClass="encabezado" spacing="10.0">
+            <padding><Insets top="18.0" right="20.0" bottom="22.0" left="20.0"/></padding>
 
             <HBox>
-                <Button text="&#8592;" styleClass="flecha-atras" onAction="#alVolver"/>
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
             </HBox>
-            <Label text="&#9877;" styleClass="logo-caduceo"/>
             <Label text="Crear cuenta" styleClass="titulo-encabezado"/>
             <Label text="Registro de nuevo paciente" styleClass="lema"/>
         </VBox>
@@ -30,45 +35,67 @@
 
     <center>
         <ScrollPane fitToWidth="true" styleClass="lista">
-            <VBox spacing="12.0">
-                <padding><Insets top="20.0" right="24.0" bottom="24.0" left="24.0"/></padding>
+            <VBox spacing="13.0">
+                <padding><Insets top="20.0" right="24.0" bottom="26.0" left="24.0"/></padding>
+
+                <HBox spacing="12.0">
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Nombre(s)" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtNombre" promptText="Maria" styleClass="campo"/>
+                    </VBox>
+                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                        <Label text="Apellidos" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtApellidos" promptText="Lopez Perez" styleClass="campo"/>
+                    </VBox>
+                </HBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Nombre(s):" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtNombre" promptText="Ej. Maria" styleClass="campo"/>
+                    <Label text="Correo electronico" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="SOBRE" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtCorreo" promptText="usuario@gmail.com"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label text="Gmail, Outlook, Hotmail, Yahoo o correo institucional"
+                           styleClass="texto-tenue"/>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Apellidos:" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtApellidos" promptText="Ej. Lopez Perez" styleClass="campo"/>
+                    <Label text="Telefono" styleClass="etiqueta-campo"/>
+                    <HBox styleClass="campo-caja" alignment="CENTER_LEFT" spacing="10.0">
+                        <Icono tipo="TELEFONO" tamano="17.0" styleClass="icono-tenue"/>
+                        <TextField fx:id="txtTelefono" promptText="10 digitos"
+                                   styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+                    </HBox>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Correo electronico:" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtCorreo" promptText="Ej. usuario@gmail.com" styleClass="campo"/>
-                </VBox>
-
-                <VBox spacing="6.0">
-                    <Label text="Telefono:" styleClass="etiqueta-campo"/>
-                    <TextField fx:id="txtTelefono" promptText="10 digitos sin espacios" styleClass="campo"/>
-                </VBox>
-
-                <VBox spacing="6.0">
-                    <Label text="Contrasena:" styleClass="etiqueta-campo"/>
+                    <Label text="Contrasena" styleClass="etiqueta-campo"/>
                     <PasswordField fx:id="txtContrasena" promptText="Minimo 6 caracteres" styleClass="campo"/>
+
+                    <HBox fx:id="medidorFuerza" spacing="4.0">
+                        <Region fx:id="barra1" styleClass="medidor" HBox.hgrow="ALWAYS"/>
+                        <Region fx:id="barra2" styleClass="medidor" HBox.hgrow="ALWAYS"/>
+                        <Region fx:id="barra3" styleClass="medidor" HBox.hgrow="ALWAYS"/>
+                        <Region fx:id="barra4" styleClass="medidor" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label fx:id="lblFuerza" text="Usa al menos 6 caracteres con una letra y un numero"
+                           styleClass="texto-tenue"/>
                 </VBox>
 
                 <VBox spacing="6.0">
-                    <Label text="Confirmar contrasena:" styleClass="etiqueta-campo"/>
+                    <Label text="Confirmar contrasena" styleClass="etiqueta-campo"/>
                     <PasswordField fx:id="txtConfirmacion" promptText="Repite tu contrasena" styleClass="campo"/>
                 </VBox>
 
-                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity" visible="false" managed="false"/>
+                <Label fx:id="lblMensaje" styleClass="mensaje-error" maxWidth="Infinity"
+                       visible="false" managed="false"/>
 
                 <Button text="Crear cuenta" styleClass="boton-rosa" maxWidth="Infinity" onAction="#alRegistrar"/>
 
-                <HBox alignment="CENTER">
-                    <Hyperlink text="&#8592; Volver al inicio de sesion" styleClass="enlace" onAction="#alVolver"/>
+                <HBox alignment="CENTER" spacing="4.0">
+                    <Label text="¿Ya tienes cuenta?" styleClass="subtitulo-seccion"/>
+                    <Hyperlink text="Inicia sesion" styleClass="enlace" onAction="#alVolver"/>
                 </HBox>
             </VBox>
         </ScrollPane>

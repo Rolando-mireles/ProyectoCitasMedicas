@@ -22,21 +22,27 @@ import java.util.List;
 public class MisCitasControlador extends ControladorBase {
 
     @FXML
+    private BarraInferiorControlador barraController;
+
+    @FXML
     private TextField txtBuscar;
     @FXML
     private FlowPane contenedorFiltros;
     @FXML
     private VBox contenedorCitas;
     @FXML
-    private Label lblSinCitas;
+    private VBox cajaVacia;
+    @FXML
+    private Label lblTituloVacio;
+    @FXML
+    private Label lblDetalleVacio;
 
-    /** null significa "Todas". */
+    /** null significa "todas". */
     private EstadoCita filtroEstado;
 
     @FXML
     private void initialize() {
         txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> pintarCitas());
-        crearFiltros();
     }
 
     @Override
@@ -44,19 +50,34 @@ public class MisCitasControlador extends ControladorBase {
         if (!exigirSesion()) {
             return;
         }
+        barraController.marcarActiva(Vista.MIS_CITAS);
+        crearFiltros();
         pintarCitas();
     }
 
     private void crearFiltros() {
+        List<Cita> todas = servicios.citas().listarPorPaciente(usuarioActual());
+
         contenedorFiltros.getChildren().clear();
-        contenedorFiltros.getChildren().add(crearChipFiltro("Todas", null));
-        contenedorFiltros.getChildren().add(crearChipFiltro("Pendientes", EstadoCita.PENDIENTE));
-        contenedorFiltros.getChildren().add(crearChipFiltro("Confirmadas", EstadoCita.CONFIRMADA));
-        contenedorFiltros.getChildren().add(crearChipFiltro("Canceladas", EstadoCita.CANCELADA));
+        contenedorFiltros.getChildren().add(crearChip("Todas", null, todas.size()));
+        for (EstadoCita estado : EstadoCita.values()) {
+            contenedorFiltros.getChildren().add(
+                    crearChip(estado.getEtiqueta(), estado, contar(todas, estado)));
+        }
     }
 
-    private Button crearChipFiltro(String texto, EstadoCita estado) {
-        Button chip = new Button(texto);
+    private int contar(List<Cita> citas, EstadoCita estado) {
+        int total = 0;
+        for (Cita cita : citas) {
+            if (cita.getEstado() == estado) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    private Button crearChip(String texto, EstadoCita estado, int cuantas) {
+        Button chip = new Button(texto + " (" + cuantas + ")");
         chip.getStyleClass().add("chip-filtro");
         if (estado == filtroEstado) {
             chip.getStyleClass().add("chip-filtro-activo");
@@ -78,8 +99,15 @@ public class MisCitasControlador extends ControladorBase {
         }
 
         boolean vacio = citas.isEmpty();
-        lblSinCitas.setVisible(vacio);
-        lblSinCitas.setManaged(vacio);
+        cajaVacia.setVisible(vacio);
+        cajaVacia.setManaged(vacio);
+        if (vacio) {
+            boolean filtrando = filtroEstado != null || !txtBuscar.getText().isBlank();
+            lblTituloVacio.setText(filtrando ? "Sin coincidencias" : "No tienes citas");
+            lblDetalleVacio.setText(filtrando
+                    ? "Prueba con otro texto o quita el filtro de estado."
+                    : "Agenda tu primera consulta cuando quieras.");
+        }
     }
 
     private List<Cita> filtrar(List<Cita> citas) {
@@ -98,11 +126,5 @@ public class MisCitasControlador extends ControladorBase {
     private void alAbrirDetalle(Cita cita) {
         sesion.setCitaSeleccionada(cita);
         navegador.ir(Vista.DETALLE_CITA);
-    }
-
-    @FXML
-    private void alAgendarNueva() {
-        sesion.limpiarBorrador();
-        navegador.ir(Vista.BUSCAR_MEDICO);
     }
 }

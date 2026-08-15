@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.AyudaControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="12.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Button styleClass="flecha-atras" onAction="#alVolver">
+                    <graphic>
+                        <Icono tipo="FLECHA_IZQUIERDA" tamano="20.0" styleClass="icono-claro"/>
+                    </graphic>
+                </Button>
+                <VBox spacing="2.0">
+                    <Label text="Ayuda" styleClass="titulo-encabezado"/>
+                    <Label text="Preguntas frecuentes" styleClass="saludo"/>
+                </VBox>
+            </HBox>
+
+            <HBox styleClass="buscador" alignment="CENTER_LEFT" spacing="10.0">
+                <padding><Insets top="0.0" right="14.0" bottom="0.0" left="14.0"/></padding>
+                <Icono tipo="BUSCAR" tamano="17.0" styleClass="icono-tenue"/>
+                <TextField fx:id="txtBuscar" promptText="¿Con que necesitas ayuda?"
+                           styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="12.0">
+                <padding><Insets top="18.0" right="20.0" bottom="24.0" left="20.0"/></padding>
+
+                <VBox fx:id="contenedorPreguntas" spacing="10.0"/>
+
+                <VBox fx:id="cajaVacia" spacing="8.0" alignment="CENTER"
+                      visible="false" managed="false">
+                    <padding><Insets top="30.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                    <Icono tipo="BUSCAR" tamano="34.0" styleClass="icono-tenue, icono-grande"/>
+                    <Label text="Sin resultados" styleClass="titulo-vacio"/>
+                    <Label text="Prueba con otra palabra." styleClass="vacio" maxWidth="Infinity"/>
+                </VBox>
+
+                <VBox styleClass="tarjeta-plana" spacing="6.0">
+                    <padding><Insets top="14.0" right="16.0" bottom="14.0" left="16.0"/></padding>
+                    <Label text="¿Sigues con dudas?" styleClass="dato"/>
+                    <Label text="Escribe a soporte@medicita.mx o marca al 961 000 0000 en horario de oficina."
+                           styleClass="parrafo" maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

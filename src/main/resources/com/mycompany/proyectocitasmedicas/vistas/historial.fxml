@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.mycompany.proyectocitasmedicas.componentes.Icono?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            styleClass="pantalla"
+            fx:controller="com.mycompany.proyectocitasmedicas.controlador.HistorialControlador">
+
+    <top>
+        <VBox styleClass="encabezado" spacing="12.0">
+            <padding><Insets top="18.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+            <VBox spacing="2.0">
+                <Label text="Historial medico" styleClass="titulo-encabezado"/>
+                <Label fx:id="lblResumen" text="-" styleClass="saludo"/>
+            </VBox>
+
+            <HBox styleClass="buscador" alignment="CENTER_LEFT" spacing="10.0">
+                <padding><Insets top="0.0" right="14.0" bottom="0.0" left="14.0"/></padding>
+                <Icono tipo="BUSCAR" tamano="17.0" styleClass="icono-tenue"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar en tu historial"
+                           styleClass="campo-desnudo" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="lista">
+            <VBox spacing="14.0">
+                <padding><Insets top="16.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+
+                <VBox fx:id="contenedorHistorial" spacing="14.0"/>
+
+                <VBox fx:id="cajaVacia" spacing="8.0" alignment="CENTER"
+                      visible="false" managed="false">
+                    <padding><Insets top="46.0" right="20.0" bottom="20.0" left="20.0"/></padding>
+                    <Icono tipo="HISTORIAL" tamano="38.0" styleClass="icono-tenue, icono-grande"/>
+                    <Label text="Tu historial esta vacio" styleClass="titulo-vacio"/>
+                    <Label text="Aqui apareceran tus consultas ya atendidas, junto con las notas del medico."
+                           styleClass="vacio" maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <fx:include fx:id="barra" source="barra_inferior.fxml"/>
+    </bottom>
+</BorderPane>

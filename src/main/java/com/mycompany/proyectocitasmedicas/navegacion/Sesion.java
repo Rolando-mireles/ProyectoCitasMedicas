@@ -29,6 +29,12 @@ public final class Sesion {
     private LocalTime horaSeleccionada;
     private Cita citaSeleccionada;
 
+    /** Medico cuya ficha se esta viendo, sin que implique agendar con el. */
+    private Doctor doctorConsultado;
+
+    /** Especialidad elegida en el catalogo, para prefiltrar el buscador. */
+    private String especialidadElegida;
+
     private Sesion() {
     }
 
@@ -116,5 +122,21 @@ public final class Sesion {
 
     public void setCitaSeleccionada(Cita cita) {
         this.citaSeleccionada = cita;
+    }
+
+    public Doctor getDoctorConsultado() {
+        return doctorConsultado;
+    }
+
+    public void setDoctorConsultado(Doctor doctor) {
+        this.doctorConsultado = doctor;
+    }
+
+    public String getEspecialidadElegida() {
+        return especialidadElegida;
+    }
+
+    public void setEspecialidadElegida(String especialidad) {
+        this.especialidadElegida = especialidad;
     }
 }
