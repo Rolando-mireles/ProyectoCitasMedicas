@@ -15,6 +15,57 @@ Requiere JDK 21 o superior.
 automáticamente* del login la escribe por ti). También existe
 `said@gmail.com` / `medicita1`, o puedes crear la tuya desde *Regístrate*.
 
+## Pruebas
+
+```bash
+mvn clean test
+```
+
+18 pruebas con JUnit 5, una por cada caso de la matriz del Plan de Pruebas v1.0.
+Viven en `src/test/java/.../pruebas/`, una clase por módulo:
+
+| Clase | Casos | Módulo |
+|---|---|---|
+| `Modulo1AutenticacionTest` | CasoAut1–5 | Autenticación y registro |
+| `Modulo2CatalogoMedicosTest` | CasoBus1–4 | Búsqueda y catálogo |
+| `Modulo3AgendamientoTest` | CasoAge1–3 | Agendamiento y notificaciones |
+| `Modulo4GestionCitasTest` | CasoGes1–3 | Gestión de citas |
+| `Modulo5PerfilHistorialTest` | CasoHist1–3 | Perfil e historial clínico |
+
+Cada prueba abre **su propio archivo SQLite** en una carpeta temporal
+(`@TempDir`), así que ninguna depende del orden ni ensucia a las demás, y
+`medicita.db` nunca se toca. Varias cierran y reabren la base a media prueba
+(`reiniciarAplicacion()`) para comprobar que el dato de verdad se persistió y no
+solo quedó en memoria.
+
+Las pruebas cubren los tres niveles del plan: **unitario** (validaciones de
+correo, teléfono y contraseña), **integración y persistencia** (servicio →
+repositorio → SQLite, verificando tras reiniciar) y las **reglas de la interfaz**
+que son verificables sin abrir ventanas (estados, mensajes de error, orden de
+los listados). La navegación entre escenas y el render de los controles JavaFX
+no se automatizan aquí; ésos se validan ejecutando la aplicación.
+
+### Diferencias entre el plan y el sistema
+
+Tres casos de la matriz describen roles o pantallas que esta versión no tiene.
+Se probó la regla equivalente en la capa donde sí existe:
+
+- **CasoBus4** (gestión del catálogo): no hay pantalla de administrador. El
+  catálogo lo siembra `ConexionBD`; la prueba actualiza un médico en la base y
+  verifica que el cambio se refleje en las búsquedas y sobreviva al reinicio.
+- **CasoAge3** (aprobar/rechazar por recepcionista): no existe el rol de
+  recepcionista. Las transiciones de estado son las mismas —`confirmar()`
+  aprueba y `cancelar()` rechaza—, y la prueba verifica ambas más la
+  notificación al paciente.
+- **CasoHist2** (registrar diagnóstico por el médico): no hay pantalla de
+  médico. El campo `notas_medico` sí existe en la cita; la prueba lo captura,
+  reinicia y comprueba que quedó ligado a esa cita y visible en el historial.
+
+Además, el mensaje de correo inválido dice *"Ingresa un correo válido (gmail,
+outlook, hotmail, yahoo o institucional)"* en lugar del texto literal del plan.
+La prueba verifica que se rechace y que el mensaje hable del correo, no la
+redacción exacta.
+
 ## Arquitectura
 
 El proyecto está separado en capas: cada una solo conoce a la de abajo, así que
